@@ -649,27 +649,6 @@ Emacs 29.x shows a bunch of warnings. This sets the quoting style to the old-sty
        (add-hook 'emacs-lisp-mode-hook lisp-hooks)
      #+END_SRC
 
-**** Pop Up Help in Emacs Lisp
-
-     #+BEGIN_SRC emacs-lisp
-       (require 'popup)
-
-       (defun describe-thing-in-popup ()
-         (interactive)
-         (let* ((thing (symbol-at-point))
-                (help-xref-following t)
-                (description (with-temp-buffer
-                               (help-mode)
-                               (help-xref-interned thing)
-                               (buffer-string))))
-           (popup-tip description
-                      :point (point)
-                      :around t
-                      :height 30
-                      :scroll-bar t
-                      :margin t)))
-     #+END_SRC
-
 ***** The usual help keybinding
 
       Let's use C-c C-d for describing functions at point as this is
